@@ -1,25 +1,72 @@
-html {
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 1.5em;
+:root {
+  color: #202b25;
+  background: #f5f7f1;
 }
 
-ul {
-  list-style-type: none;
-  margin: 0;
+.quote-app {
+  font: 1rem/1.55 system-ui, sans-serif;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+
+.quote-app h1 {
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  line-height: 1.08;
+  margin: 0 0 1.5rem;
+}
+
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.quote-actions button {
+  border: 1px solid #456350;
+  border-radius: 0.45rem;
+  color: #234633;
+  background: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 0.55rem 1rem;
+}
+
+.quote-actions button:first-child {
+  background: #234633;
+  color: #fff;
+}
+
+.quote-actions button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.quote-status {
+  color: #46584d;
+  min-height: 1.55em;
+  margin: 1rem 0;
+}
+
+.quote-error {
+  color: #9b2931;
+}
+
+.quote-list {
+  list-style: none;
   padding: 0;
-  width: 28em;
+  margin: 0;
 }
 
-li {
-  background-color: #EEE;
-  color: #888;
-  border: 1px solid #888;
-  margin: .2em;
-  padding: .4em;
+.quote-list li {
+  background: #fff;
+  border-left: 0.25rem solid #56806a;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.65rem;
+  overflow-wrap: anywhere;
 }
 
-button {
-height: 1.7em;
-font-size: 0.7em;
-background-color: lightgreen;
+.quote-list blockquote {
+  margin: 0;
 }
