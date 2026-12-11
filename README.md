@@ -1,14 +1,70 @@
 # Quote Generator
 
-A React and Vite project that builds on the original MicroApp quote exercise.
+Build a React app that fetches a quote, shows where it came from, and keeps a personal collection. You’ll connect a live API, fall back to a local collection, and make favorites survive a reload.
+
+![Quote Generator showing a featured quote and a saved favorite](docs/quote-generator-preview.png)
+
+[Quick start](#quick-start) · [Build it step by step](#build-it-step-by-step) · [Test your work](#test-your-work)
+
+## Quick start
+
+Use Node.js 26 and npm 10 or later. [Package engines](package.json) also list the supported Node.js 22 and 24 versions.
 
 ```sh
+git clone https://github.com/XxCryptoNightxX/quote-generator.git
+cd quote-generator
 npm ci
 npm start
 ```
 
-Open [the app](http://127.0.0.1:3000/). Each press of **Add quote** requests a Ron Swanson quote. If the live API cannot respond, the app uses its original local collection and labels the source.
+Open [Quote Generator on port 3000](http://127.0.0.1:3000/).
 
-Use **Save** to mark favorites and **Copy current quote** to copy the displayed text. The app preserves history created by the earlier preview on the same browser origin. **Clear history** removes regular entries after confirmation and keeps favorites.
+## Build it step by step
 
-Run `npm test` for quote parsing and API response checks. Run `npm run build` for the production files in `dist/`.
+### 1. Render the first screen
+
+Mount React from [`src/main.jsx`](src/main.jsx) and use [`App.jsx`](src/App.jsx) to render a featured quote, an **Add quote** button, a status message, and a collection. Start with an empty state for a new visitor.
+
+**Checkpoint.** Open the app in a fresh browser context and verify both the featured area and the collection explain what to do next.
+
+### 2. Fetch a quote and handle an unavailable API
+
+Put the live request in [`quotes.js`](src/quotes.js). Check the HTTP response and validate that the API returned nonempty quote text. Disable **Add quote** while the request runs. In the app, use an abort timeout of 4.5 seconds and fall back to a quote from the local collection when the live request fails.
+
+**Checkpoint.** Press **Add quote** and check the source label. Block the API request in the network panel, try again, and look for **Local collection**.
+
+### 3. Make the collection useful
+
+Keep the newest quote at the top and reuse its record when the same text and source appear again. Save a quote as a favorite, then filter the collection with **Favorites**. Use **Copy current quote** to copy the featured text.
+
+**Checkpoint.** Save one quote, add another, and switch between **All quotes** and **Favorites**. Paste the copied quote into a scratch note.
+
+### 4. Save history across visits
+
+Read and validate the history from browser storage. Normalize records from the earlier app and keep the same storage key so its existing quotes are preserved. Listen for storage changes from other tabs on the same origin, and report a storage error if the browser can’t save.
+
+**Checkpoint.** Reload the page and open a second tab on the same port. Check that your saved favorite appears in both tabs.
+
+### 5. Clear history with confirmation
+
+Make **Clear history** open a confirmation with a way to keep the history. Once confirmed, remove ordinary entries and keep favorites. If a quote request is in progress, cancel it so a late response can’t restore a cleared entry.
+
+**Checkpoint.** Save one quote, add an unsaved one, and confirm **Clear history**. Verify the favorite stays and the unsaved quote disappears.
+
+```mermaid
+flowchart LR
+    Add["Add a quote"] --> API["Fetch and validate"]
+    API -->|Success| Result["Add to collection"]
+    API -->|Unavailable| Local["Use a local quote"]
+    Local --> Result
+    Result --> Store["Save history and favorites in the browser"]
+```
+
+## Test your work
+
+```sh
+npm test
+npm run build
+```
+
+[The tests](src/quotes.test.js) cover stored history normalization, local quotes, and API response handling. The production build goes into `dist/` and runs on a static host. `npm run preview` serves it locally on port 3000.
