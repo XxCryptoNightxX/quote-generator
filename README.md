@@ -8,6 +8,12 @@ Discover a quote, copy it, or save it to your favorites. When the live service i
 
 [Quick start](#quick-start) · [Build it step by step](#build-it-step-by-step) · [Test your work](#test-your-work)
 
+## Case study
+
+[![Open the live Quote Generator demo. Save a sample quote and find it in Favorites.](docs/quote-generator-walkthrough.gif)](https://xxcryptonightxx.github.io/XxCryptoNightxX/quote-generator/)
+
+I built a React quote collection that falls back to an original offline collection when the live API is unavailable. History and favorites are saved in the browser, and clearing the history keeps saved favorites. The live demo starts with quotes so visitors can try the collection tools right away.
+
 ## Quick start
 
 Use Node.js 26 and npm 10 or later. [Package engines](package.json) also list the supported Node.js 22 and 24 versions.
