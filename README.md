@@ -2,7 +2,7 @@
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-725900?style=flat-square&logo=javascript&logoColor=white) ![React](https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-6248B5?style=flat-square&logo=vite&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-2653A2?style=flat-square&logo=css&logoColor=white) ![Node.js test runner](https://img.shields.io/badge/Node.js%20test%20runner-316A32?style=flat-square&logo=nodedotjs&logoColor=white)
 
-Build a React app that fetches a quote, shows where it came from, and keeps a personal collection. You’ll connect a live API, fall back to a local collection, and make favorites survive a reload.
+Discover a quote, copy it, or save it to your favorites. When the live service is unavailable, the app uses a built-in collection.
 
 ![Quote Generator showing a featured quote and a saved favorite](docs/quote-generator-preview.png)
 
