@@ -1,17 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { getOfflineQuote, HISTORY_KEY, parseHistory, requestQuote } from './quotes.js';
+import { getOfflineQuote, HISTORY_KEY, parseHistory, requestQuote, SAMPLE_QUOTES } from './quotes.js';
 import './App.css';
 
-function readHistory() {
+function readHistory(includeSamples) {
   try {
-    return { quotes: parseHistory(window.localStorage.getItem(HISTORY_KEY)), warning: '' };
+    const saved = window.localStorage.getItem(HISTORY_KEY);
+    return { quotes: saved === null && includeSamples ? SAMPLE_QUOTES : parseHistory(saved), warning: '' };
   } catch {
     return { quotes: [], warning: 'Your saved quotes could not be read.' };
   }
 }
 
-export default function App() {
-  const [{ quotes, warning }, setHistory] = useState(readHistory);
+export default function App({ sampleCollection = false }) {
+  const [{ quotes, warning }, setHistory] = useState(() => readHistory(sampleCollection));
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState('');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
@@ -22,7 +23,7 @@ export default function App() {
 
   useEffect(() => {
     function sync(event) {
-      if (event.key === HISTORY_KEY || event.key === null) setHistory(readHistory());
+      if (event.key === HISTORY_KEY || event.key === null) setHistory(readHistory(sampleCollection));
     }
     window.addEventListener('storage', sync);
     return () => {
@@ -30,10 +31,10 @@ export default function App() {
       request.current?.abort();
       request.current = null;
     };
-  }, []);
+  }, [sampleCollection]);
 
   function changeHistory(transform) {
-    const latest = readHistory();
+    const latest = readHistory(sampleCollection);
     const changed = transform(latest.warning || warning ? quotes : latest.quotes);
     try {
       window.localStorage.setItem(HISTORY_KEY, JSON.stringify(changed));
@@ -41,6 +42,17 @@ export default function App() {
     } catch {
       setHistory({ quotes: changed, warning: 'This browser could not save your changes.' });
     }
+  }
+
+  function addSampleQuotes() {
+    changeHistory((history) => {
+      const missing = SAMPLE_QUOTES.filter((sample) =>
+        !history.some((quote) => quote.text === sample.text || quote.id === sample.id)
+      );
+      return [...history, ...missing];
+    });
+    setFavoritesOnly(false);
+    setNotice('Sample quotes are available in your collection.');
   }
 
   async function addQuote() {
@@ -111,6 +123,7 @@ export default function App() {
         )}
         <div className="quote-actions">
           <button className="primary" onClick={addQuote} disabled={pending}>Add quote</button>
+          {sampleCollection && <button onClick={addSampleQuotes}>Add sample quotes</button>}
           {current && <button onClick={() => copyQuote(current.text)}>Copy current quote</button>}
         </div>
         <p className="quote-status" role="status">{pending ? 'Loading a quote…' : notice}</p>

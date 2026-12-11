@@ -9,6 +9,13 @@ const offlineQuotes = [
   'Leave a little room for the idea that shows up halfway through.',
 ];
 
+export const SAMPLE_QUOTES = offlineQuotes.map((text, index) => ({
+  id: 'sample-' + (index + 1),
+  text,
+  favorite: false,
+  offline: true,
+}));
+
 export function parseHistory(raw) {
   const saved = JSON.parse(raw);
   if (saved === null) return [];
