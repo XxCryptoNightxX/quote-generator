@@ -1,5 +1,23 @@
 # Quote Generator
 
+<!-- modernized-demo:start -->
+## Try the modernized live demo
+
+[**Open Quote Generator →**](https://xxcryptonightxx.github.io/XxCryptoNightxX/quote-generator/) · [All eight demos](https://xxcryptonightxx.github.io/XxCryptoNightxX/) · [Demo source branch](https://github.com/XxCryptoNightxX/quote-generator/tree/finish/quote-generator)
+
+A reading-focused quote collection with a refreshed featured quote, collection cards, and search.
+
+- Search quote text and filter the collection to your saved favorites.
+- Copy the current quote and keep history and favorites across visits.
+- Start with sample quotes; the built-in collection also works when the optional live quote service is unavailable.
+
+**Try it:** Search for “decision”, save the matching quote, and find it again under Favorites.
+
+No account is needed for the hosted demo. Demo activity is saved in your browser.
+
+The live edition includes the portfolio’s responsive styling and project switcher, plus collection search. These additions are applied by the [portfolio build](https://github.com/XxCryptoNightxX/XxCryptoNightxX/tree/main/demos); a source-only local checkout may look different. The existing setup guide below covers the source application.
+<!-- modernized-demo:end -->
+
 ![JavaScript](https://img.shields.io/badge/JavaScript-725900?style=flat-square&logo=javascript&logoColor=white) ![React](https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-6248B5?style=flat-square&logo=vite&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-2653A2?style=flat-square&logo=css&logoColor=white) ![Node.js test runner](https://img.shields.io/badge/Node.js%20test%20runner-316A32?style=flat-square&logo=nodedotjs&logoColor=white)
 
 Discover a quote, copy it, or save it to your favorites. When the live service is unavailable, the app uses a built-in collection.
