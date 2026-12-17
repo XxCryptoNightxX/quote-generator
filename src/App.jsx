@@ -43,8 +43,21 @@ export default function App() {
     }
   }
 
+  function saveQuote(text, offline) {
+    changeHistory((history) => {
+      const existing = history.find((quote) => quote.text === text && quote.offline === offline);
+      const quote = existing ?? { id: crypto.randomUUID(), text, offline, favorite: false };
+      return [quote, ...history.filter((item) => item.id !== quote.id)];
+    });
+    setNotice(offline ? 'Live service unavailable. Loaded a quote from the local collection.' : 'Quote added to history.');
+  }
+
   async function addQuote() {
     if (request.current) return;
+    if (navigator.onLine === false) {
+      saveQuote(getOfflineQuote(current?.text), true);
+      return;
+    }
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 4500);
     request.current = controller;
@@ -63,12 +76,7 @@ export default function App() {
     if (request.current !== controller) return;
     request.current = null;
     setPending(false);
-    changeHistory((history) => {
-      const existing = history.find((quote) => quote.text === text && quote.offline === offline);
-      const quote = existing ?? { id: crypto.randomUUID(), text, offline, favorite: false };
-      return [quote, ...history.filter((item) => item.id !== quote.id)];
-    });
-    setNotice(offline ? 'Live service unavailable. Loaded a quote from the local collection.' : 'Quote added to history.');
+    saveQuote(text, offline);
   }
 
   function toggleFavorite(quote) {
