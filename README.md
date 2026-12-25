@@ -1,5 +1,13 @@
 # Quote Generator
 
+## Optional 3D quote accent
+
+The source application includes a small React Three Fiber quotation-mark sculpture in the featured card. Move the pointer over the marks for a gentle tilt, or use **3D effect** to switch it off. The preference is saved in this browser when storage is available. The scene renders on demand and stops drawing when it settles; it does not continuously animate.
+
+The quote text and actions remain ordinary HTML. A static quotation mark is shown while the 3D code loads, when the effect is off, when reduced motion is requested, or when WebGL is unavailable. Three.js and Fiber load in a separate optional chunk; enabling the effect adds that download and GPU work.
+
+This change applies to this repository's source application. The separately built portfolio demo below pins its own source revision and is not automatically updated by a source change here.
+
 <!-- modernized-demo:start -->
 ## Try the modernized live demo
 
