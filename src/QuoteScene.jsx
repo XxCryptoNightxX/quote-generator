@@ -1,10 +1,28 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { MathUtils, Shape } from 'three';
 
-function QuotationMarks({ target, requestFrame }) {
+function ContextLossHandler({ onUnavailable }) {
+  const canvas = useThree((state) => state.gl.domElement);
+
+  useEffect(() => {
+    function handleLoss(event) {
+      event.preventDefault();
+      onUnavailable();
+    }
+    canvas.addEventListener('webglcontextlost', handleLoss);
+    // Fiber intentionally loses the context when disposing a Canvas. Stop
+    // observing first so switching the effect off is not treated as a fault.
+    return () => canvas.removeEventListener('webglcontextlost', handleLoss);
+  }, [canvas, onUnavailable]);
+
+  return null;
+}
+
+function QuotationMarks({ target }) {
   const sculpture = useRef(null);
-  const invalidate = useThree((state) => state.invalidate);
+  const elapsed = useRef(0);
+  const pointer = useRef({ x: 0, y: 0 });
   const comma = useMemo(() => {
     const shape = new Shape();
     shape.moveTo(-0.22, 0.28);
@@ -18,20 +36,18 @@ function QuotationMarks({ target, requestFrame }) {
     return shape;
   }, []);
 
-  useEffect(() => {
-    requestFrame.current = invalidate;
-    return () => { requestFrame.current = null; };
-  }, [invalidate, requestFrame]);
-
   useFrame((_, delta) => {
     const group = sculpture.current;
-    const x = target.current.x;
-    const y = target.current.y;
-    group.rotation.x = MathUtils.damp(group.rotation.x, x, 9, Math.min(delta, 0.05));
-    group.rotation.y = MathUtils.damp(group.rotation.y, y, 9, Math.min(delta, 0.05));
-    if (Math.abs(group.rotation.x - x) + Math.abs(group.rotation.y - y) > 0.001) {
-      invalidate();
-    }
+    // Only advance while rendering. Clamp the first resumed frame to avoid a jump.
+    const step = Math.min(delta, 0.05);
+    elapsed.current = (elapsed.current + step) % 7;
+    const phase = elapsed.current * Math.PI * 2 / 7;
+    pointer.current.x = MathUtils.damp(pointer.current.x, target.current.x, 9, step);
+    pointer.current.y = MathUtils.damp(pointer.current.y, target.current.y, 9, step);
+    group.position.y = 0.1 + Math.sin(phase) * 0.09;
+    group.rotation.x = 0.08 + Math.sin(phase) * 0.12 + pointer.current.x;
+    group.rotation.y = -0.12 + Math.sin(phase) * 0.4 + pointer.current.y;
+    group.rotation.z = 0.08 + Math.sin(phase) * 0.055;
   });
 
   return (
@@ -47,8 +63,24 @@ function QuotationMarks({ target, requestFrame }) {
 }
 
 export default function QuoteScene({ onReady, onUnavailable }) {
-  const target = useRef({ x: 0.08, y: -0.12 });
-  const requestFrame = useRef(null);
+  const target = useRef({ x: 0, y: 0 });
+  const container = useRef(null);
+  const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden);
+
+  useEffect(() => {
+    const syncVisibility = () => setPageVisible(!document.hidden);
+    document.addEventListener('visibilitychange', syncVisibility);
+    const observer = typeof IntersectionObserver === 'function'
+      ? new IntersectionObserver(([entry]) => setInView(entry.isIntersecting))
+      : null;
+    if (observer) observer.observe(container.current);
+    else setInView(true);
+    return () => {
+      document.removeEventListener('visibilitychange', syncVisibility);
+      observer?.disconnect();
+    };
+  }, []);
 
   function move(event) {
     if (event.pointerType === 'touch') return;
@@ -57,29 +89,22 @@ export default function QuoteScene({ onReady, onUnavailable }) {
       x: MathUtils.clamp((event.clientY - bounds.top) / bounds.height - 0.5, -0.5, 0.5) * 0.3,
       y: MathUtils.clamp((event.clientX - bounds.left) / bounds.width - 0.5, -0.5, 0.5) * 0.3,
     };
-    requestFrame.current?.();
   }
 
   function settle() {
-    target.current = { x: 0.08, y: -0.12 };
-    requestFrame.current?.();
+    target.current = { x: 0, y: 0 };
   }
 
   return (
-    <div className="quote-scene" onPointerMove={move} onPointerLeave={settle}>
-      <Canvas frameloop="demand" dpr={[1, 1.5]} camera={{ position: [0, 0, 3.5], fov: 35 }}
+    <div ref={container} className="quote-scene" onPointerMove={move} onPointerLeave={settle}>
+      <Canvas frameloop={inView && pageVisible ? 'always' : 'never'} dpr={[1, 1.5]} camera={{ position: [0, 0, 3.5], fov: 35 }}
         gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
-        onCreated={({ gl }) => {
-          gl.domElement.addEventListener('webglcontextlost', (event) => {
-            event.preventDefault();
-            onUnavailable();
-          }, { once: true });
-          onReady();
-        }}>
+        onCreated={onReady}>
+        <ContextLossHandler onUnavailable={onUnavailable} />
         <ambientLight intensity={1.6} />
         <directionalLight position={[3, 4, 5]} intensity={3} />
         <directionalLight position={[-3, -1, 2]} intensity={0.8} color="#9cc5b2" />
-        <QuotationMarks target={target} requestFrame={requestFrame} />
+        <QuotationMarks target={target} />
       </Canvas>
     </div>
   );

@@ -62,8 +62,8 @@ export default function QuoteAccent() {
         <span className="featured-eyebrow">A little perspective</span>
         <button className="effect-toggle" type="button" aria-pressed={active}
           disabled={reducedMotion || unavailable} onClick={toggleEffect}
-          title={reducedMotion ? 'Your device prefers reduced motion.' : unavailable ? '3D is unavailable in this browser.' : 'Turn the decorative 3D quotation marks on or off.'}>
-          {reducedMotion ? '3D off · reduced motion' : unavailable ? '3D unavailable' : `3D effect: ${active ? 'on' : 'off'}`}
+          title={reducedMotion ? 'Your device prefers reduced motion.' : unavailable ? '3D is unavailable in this browser.' : 'Turn the floating, rotating 3D quotation marks on or off.'}>
+          {reducedMotion ? 'Animation off · reduced motion' : unavailable ? '3D unavailable' : `3D animation: ${active ? 'on' : 'off'}`}
         </button>
       </div>
       <div className={`quote-accent${active && ready ? ' quote-accent--ready' : ''}`} aria-hidden="true">
