@@ -1,5 +1,11 @@
 # Quote Generator
 
+## Back up your collection
+
+Use **Export backup** to download saved quotes and favorites as JSON. To restore or move them to another browser, choose **Import backup**, select that file, then confirm **Merge** (keeps existing quotes and favorites) or **Replace** (replaces the whole collection, including favorites). Importing a file alone never changes the collection. Empty backups can clear a collection only after an explicit replacement confirmation.
+
+Imports accept this application's version 1 format, up to 2 MB and 10,000 quotes, and reject malformed or invalid records before applying changes. Quote text remains plain text, including text that resembles HTML. Exported files contain your quote text; store them somewhere appropriate. This is a local backup, not account synchronization.
+
 ## Optional 3D quote accent
 
 The source application includes an animated React Three Fiber quotation-mark sculpture in the featured card. The gold marks float and turn gently over a seven-second cycle on desktop and mobile, without needing a pointer. Move the pointer over the marks for an additional gentle tilt, or use **3D animation** to switch it off. The preference is saved in this browser when storage is available. Only the sculpture moves; the quote text and controls stay still.

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { getOfflineQuote, HISTORY_KEY, parseHistory, requestQuote } from './quotes.js';
 import QuoteAccent from './QuoteAccent.jsx';
+import QuoteBackup from './QuoteBackup.jsx';
+import { restoreQuotes } from './quoteBackup.js';
 import './App.css';
 
 function readHistory() {
@@ -96,6 +98,16 @@ export default function App() {
     setNotice('History cleared. Favorites were kept.');
   }
 
+  function restoreCollection(incoming, mode) {
+    // Read the latest history at confirmation time so another tab's saves survive a merge.
+    changeHistory((history) => restoreQuotes(history, incoming, mode));
+    request.current?.abort();
+    request.current = null;
+    setPending(false);
+    setFavoritesOnly(false);
+    setConfirmingClear(false);
+  }
+
   return (
     <main className="quote-app">
       <header className="quote-header">
@@ -128,6 +140,7 @@ export default function App() {
             <button aria-pressed={favoritesOnly} onClick={() => setFavoritesOnly(true)}>Favorites</button>
           </div>
         </div>
+        <QuoteBackup quotes={quotes} onRestore={restoreCollection} />
         {visible.length > 0 ? (
           <ul className="quote-list">
             {visible.map((quote, index) => (

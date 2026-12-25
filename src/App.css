@@ -33,6 +33,14 @@ button.primary { background: #efddb6; border-color: #efddb6; color: #1e3228; }
 .clear-button { margin-top: 8px; }
 .clear-confirmation { padding: 12px 16px; margin-top: 14px; background: #f2e7d2; border-radius: 8px; }
 .clear-confirmation p { margin-top: 0; }
+.quote-backups { margin-top: 18px; }
+.backup-status { margin: 8px 0; font-size: .86rem; }
+.backup-status:empty { display: none; }
+.backup-confirmation { margin: 14px 0; padding: 16px; background: #f2e7d2; border-radius: 8px; }
+.backup-confirmation h3 { margin-top: 0; }
+.backup-confirmation fieldset { margin: 0 0 16px; padding: 12px; border: 1px solid #899a90; border-radius: 7px; }
+.backup-confirmation label { display: flex; align-items: baseline; gap: 8px; margin: 8px 0; }
+.backup-confirmation input { flex: 0 0 auto; }
 @media (max-width: 540px) {
   .featured-toolbar { margin-bottom: 18px; }
   .featured-eyebrow { font-size: .65rem; letter-spacing: .08em; }
