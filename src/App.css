@@ -1,6 +1,15 @@
 .quote-app { width: min(calc(100% - 36px), 800px); margin: 0 auto; padding: 42px 0 70px; }
 .quote-header h1 { margin: 0 0 24px; font: 500 clamp(2.4rem, 6vw, 4.3rem)/1 Georgia, serif; letter-spacing: -.06em; }
-.featured { padding: clamp(19px, 5vw, 45px); background: #203c32; color: #fffdf3; border-radius: 14px; }
+.featured { position: relative; padding: clamp(19px, 5vw, 45px); background: #203c32; color: #fffdf3; border-radius: 14px; }
+.featured-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 26px; }
+.featured-eyebrow { color: #d5e4db; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.featured .effect-toggle { min-height: 36px; padding: 5px 9px; font-size: .75rem; font-weight: 500; }
+.featured-copy { min-height: 128px; padding-right: 140px; }
+.quote-accent { position: absolute; top: 105px; right: 25px; width: 145px; height: 145px; }
+.quote-accent-fallback { display: block; text-align: center; color: #efddb6; font: 180px/1.3 Georgia, serif; }
+.quote-accent--ready .quote-accent-fallback { visibility: hidden; }
+.quote-scene { position: absolute; inset: 0; }
+.quote-scene canvas { display: block; }
 .featured blockquote { margin: 0 0 24px; }
 .featured blockquote p { margin: 0; font: 400 clamp(1.4rem, 4vw, 2.3rem)/1.28 Georgia, serif; overflow-wrap: anywhere; }
 .featured blockquote footer { margin-top: 12px; color: #d5e4db; font-size: .86rem; }
@@ -24,3 +33,11 @@ button.primary { background: #efddb6; border-color: #efddb6; color: #1e3228; }
 .clear-button { margin-top: 8px; }
 .clear-confirmation { padding: 12px 16px; margin-top: 14px; background: #f2e7d2; border-radius: 8px; }
 .clear-confirmation p { margin-top: 0; }
+@media (max-width: 540px) {
+  .featured-toolbar { margin-bottom: 18px; }
+  .featured-eyebrow { font-size: .65rem; letter-spacing: .08em; }
+  .featured-copy { min-height: 100px; padding-right: 0; }
+  .quote-accent { position: relative; top: auto; right: auto; float: right; width: 76px; height: 76px; margin: -8px -10px 0 8px; }
+  .quote-accent-fallback { font-size: 100px; }
+  .featured .quote-actions { clear: both; }
+}

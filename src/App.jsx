@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { getOfflineQuote, HISTORY_KEY, parseHistory, requestQuote } from './quotes.js';
+import QuoteAccent from './QuoteAccent.jsx';
 import './App.css';
 
 function readHistory() {
@@ -101,6 +102,8 @@ export default function App() {
         <h1>Quote Generator</h1>
       </header>
       <section className="featured" aria-label="Current quote">
+        <QuoteAccent />
+        <div className="featured-copy">
         {current ? (
           <blockquote>
             <p>{current.text}</p>
@@ -109,6 +112,7 @@ export default function App() {
         ) : (
           <p className="empty-feature">Add a quote to start your collection.</p>
         )}
+        </div>
         <div className="quote-actions">
           <button className="primary" onClick={addQuote} disabled={pending}>Add quote</button>
           {current && <button onClick={() => copyQuote(current.text)}>Copy current quote</button>}
